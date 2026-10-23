@@ -916,8 +916,13 @@ async function ownerPayingAll(input: CreatePaymentOwnerAllInput) {
           }
         })
       }
-      paidValues = paidValues - Number(extracts[index].value)
-      sumPaids = sumPaids + Number(extracts[index].value)
+      
+      if(extracts[index].bookingId != null) {
+        await updateTillHandle('G', typePaid, Number(extracts[index].value), Number(extracts[index].value))
+      }else{
+        paidValues = paidValues - Number(extracts[index].value)
+        sumPaids = sumPaids + Number(extracts[index].value)
+      }
     }
   }
   if (sumPaids <= 0)
@@ -1025,7 +1030,12 @@ async function ownerPayingExtract(input: CreatePaymentOwnerExtractInput) {
       }
     })
   }
-  await updateTillHandle(extract.Owner.type == null ? 'D' : extract.Owner.type, String(typePaid), Number(salesValue), Number(paidValue))
+
+  if(extract.bookingId != null) {
+    await updateTillHandle('G', String(typePaid), Number(salesValue), Number(paidValue))
+  }else{    
+    await updateTillHandle(extract.Owner.type == null ? 'D' : extract.Owner.type, String(typePaid), Number(salesValue), Number(paidValue))
+  }
   return extract
 }
 
@@ -1200,7 +1210,7 @@ export async function updateTillHandle(typeTill: string, type: string, value: nu
           id: till?.id
         },
         data: {
-          valueOther: (Number(till?.valueOther) + (valuePaid))
+          valueOther: (Number(till?.valueOther) + Number(valuePaid))
         }
       })
     }
@@ -1211,7 +1221,7 @@ export async function updateTillHandle(typeTill: string, type: string, value: nu
           id: till?.id
         },
         data: {
-          valueCard: (Number(till?.valueCard) + (valuePaid))
+          valueCard: (Number(till?.valueCard) + Number(valuePaid))
         }
       })
     }

@@ -80,6 +80,10 @@ const ownerEditCredit = z.object({
   credit: z.number()
 })
 
+const ownerId = z.object({
+  id: z.number()
+})
+
 
 export type UpdateOwnerInput = z.infer<typeof updateOwnerBody>
 
@@ -104,5 +108,6 @@ export const {schemas: ownerSchemas, $ref} = buildJsonSchemas({
   filterTypeOwner,
   createOwnerDogsSchema,
   ownerTranferingData,
-  ownerEditCredit
+  ownerEditCredit,
+  ownerId
 }, { $id: "OwnerSchemas" })

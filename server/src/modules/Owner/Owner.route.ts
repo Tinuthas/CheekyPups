@@ -65,6 +65,13 @@ export async function ownerRoutes(app: FastifyInstance) {
     },
     preHandler: [app.authenticate]
   }, editCreditHandle)
+
+  app.get('/edit', {
+    schema: {
+      querystring: $ref('ownerId')
+    },
+    preHandler: [app.authenticate]
+  }, getOwnerInfoHandle)
 }
 
 async function getAllOwners() {
@@ -395,5 +402,23 @@ async function editCredit(input: OwnerEditCreditData) {
     }
   })
 
+  return owner
+}
+
+async function getOwnerInfoHandle(request:FastifyRequest<{Querystring: {id: number}}>, reply: FastifyReply) {
+  try{
+    return await getOwnerInfo(request.query.id)
+  }catch(err) {
+    console.log(err)
+    reply.code(400).send('Error in editing owner credit')
+  }
+}
+
+async function getOwnerInfo(id: number) {
+  const owner = await prisma.owner.findUnique({
+    where: {
+      id: id
+    }
+  })
   return owner
 }

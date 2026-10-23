@@ -2,8 +2,14 @@ import dayjs from "dayjs"
 import { useState } from "react"
 import { theme, iconStyle } from "../../lib/theme";
 import EditIcon from '@mui/icons-material/Edit';
+import PersonIcon from '@mui/icons-material/Person';
+import PetsIcon from '@mui/icons-material/Pets';
+import AddCircleIcon from '@mui/icons-material/AddCircle';
 import LinkRounded from '@mui/icons-material/LinkRounded';
 import React from "react";
+import { EditOwnerModal } from "./EditOwnerModal";
+import { AddDogModal } from "./AddDogModal";
+import { EditDogsModal } from "./EditDogsModal";
 
 interface InfoOwnerDetailsProps {
   owner: any,
@@ -11,6 +17,9 @@ interface InfoOwnerDetailsProps {
 
 export function InfoOwnerDetails({ owner }: InfoOwnerDetailsProps) {
 
+  const [getEditPersonModal, setEditPersonModal] = React.useState(false);
+  const [getEditDogsModal, setEditDogsModal] = React.useState(false);
+  const [addNewDogModal, setAddNewModal] = React.useState(false);
   const [getLinkModal, setGetLinkModal] = React.useState(false);
 
   function getPhoneSeparated(phone:any) {
@@ -20,6 +29,24 @@ export function InfoOwnerDetails({ owner }: InfoOwnerDetailsProps) {
     if(phone.trim().length != 10) 
       return phone
     return `${phone.slice(0,3)} ${phone.slice(3,6)} ${phone.slice(6,10)}`
+  }
+
+  function closeInterModals() {
+    setAddNewModal(false)
+    setEditDogsModal(false)
+    setEditPersonModal(false)
+    setGetLinkModal(false)
+  }
+
+  function updateEditPerson(values:any) {
+
+  }
+  function postAddDog(values:any) {
+
+  }
+
+  function updateEditDog(values:any) {
+    
   }
 
   return (
@@ -170,14 +197,50 @@ export function InfoOwnerDetails({ owner }: InfoOwnerDetailsProps) {
                   <div className="h-[1px] w-96 my-1 bg-neutral-300"></div>
                 </div>
                 <div id="actionsButtonInfo" className="flex justify-center">
-                  <button className="mr-3" onClick={() => setGetLinkModal(true)}>
-                    <EditIcon sx={iconStyle} />
+                  <button className="mr-3" onClick={() => setEditPersonModal(true)}>
+                    <PersonIcon sx={iconStyle} />
+                  </button>
+                  <button className="mr-3" onClick={() => setEditDogsModal(true)}>
+                    <PetsIcon sx={iconStyle} />
+                  </button>
+                  <button className="mr-3" onClick={() => setAddNewModal(true)}>
+                    <AddCircleIcon sx={iconStyle} />
                   </button>
                   <button onClick={() => setGetLinkModal(true)}>
                     <LinkRounded sx={iconStyle} />
                   </button>
                 </div>
               </div>
+
+              {getEditPersonModal ?
+                <EditOwnerModal
+                  open={getEditPersonModal}
+                  onClose={() => closeInterModals()}
+                  onSubmit={(values:any) => updateEditPerson(values)}
+                  owner={{ id: owner.id }}
+                //name={row.original.name}
+                />
+              : null}
+
+              {addNewDogModal ?
+                <AddDogModal
+                  open={addNewDogModal}
+                  onClose={() => closeInterModals()}
+                  onSubmit={(values:any) => postAddDog(values)}
+                  owner={{ id: owner.id }}
+                //name={row.original.name}
+                />
+              : null}
+
+              {getEditDogsModal ?
+                <EditDogsModal
+                  open={getEditDogsModal}
+                  onClose={() => closeInterModals()}
+                  onSubmit={(values:any) => updateEditDog(values)}
+                  owner={{ id: owner.id, phoneNumber: owner.phoneOne}}
+                //name={row.original.name}
+                />
+              : null}
 
     </div>
 
