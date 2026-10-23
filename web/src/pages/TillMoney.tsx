@@ -15,8 +15,9 @@ import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import DataTableCustom from "../components/DataTableCustom";
 import {Helmet} from "react-helmet";
+import { MRT_ColumnDef } from "material-react-table";
 
-const headersInfo = [
+const headersInfo: MRT_ColumnDef<any>[] = [
   {
     accessorKey: 'date',
     header: 'Date',
@@ -41,6 +42,21 @@ const headersInfo = [
     accessorKey: 'valueOther',
     header: 'Rev/Other ',
     size: 80,
+  },
+  {
+    accessorKey: 'value',
+    header: 'Total ',
+    size: 80,
+    Cell: ({ renderedCellValue, row }) => (
+      <>
+        {renderedCellValue != "" ?
+          <>
+            <span className="font-semibold">{'€ '}</span>
+            <span className="text-green-600 font-semibold">{Number(renderedCellValue)+Number(row.original.valueCard)+Number(row.original.valueOther)}</span>
+          </>
+          : null}
+      </>
+    )
   },
   {
     accessorKey: 'type',
